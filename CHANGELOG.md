@@ -1,3 +1,9 @@
+## [2.9.0](https://github.com/siddhuuddin777-dev/morphe-patches/compare/v2.8.0...v2.9.0) (2026-12-29)
+
+### ✨ New Features
+
+* **youtube:** customize personal stock-AMOLED 120Hz YouTube patch bundle ([c248223](https://github.com/siddhuuddin777-dev/morphe-patches/commit/c248223124e7b1a65334ef86952de29d2b779d1a)), closes [#000000](https://github.com/siddhuuddin777-dev/morphe-patches/issues/000000) [0F0F0F/#141414](https://github.com/0F0F0F/morphe-patches/issues/141414)
+
 ## [2.8.0](https://github.com/MorpheApp/morphe-patches/compare/v2.7.0...v2.8.0) (2026-12-25)
 
 ### ✨ New Features
