@@ -1,7 +1,8 @@
 {
-  "created_at": "2026-12-29T10:11:39",
-  "description": "## [2.9.0](https://github.com/siddhuuddin777-dev/morphe-patches/compare/v2.8.0...v2.9.0) (2026-12-29)\n\n### ✨ New Features\n\n* **youtube:** customize personal stock-AMOLED 120Hz YouTube patch bundle ([c248223](https://github.com/siddhuuddin777-dev/morphe-patches/commit/c248223124e7b1a65334ef86952de29d2b779d1a)), closes [#000000](https://github.com/siddhuuddin777-dev/morphe-patches/issues/000000) [0F0F0F/#141414](https://github.com/0F0F0F/morphe-patches/issues/141414)",
-  "download_url": "https://github.com/siddhuuddin777-dev/morphe-patches/releases/download/v2.9.0/patches-2.9.0.mpp",
+  "created_at": "2026-12-29T14:01:47",
+  "description": "## [2.9.1](https://github.com/siddhuuddin777-dev/morphe-patches/compare/v2.9.0...v2.9.1) (2026-12-29)\n\n### 🐛 Bug Fixes\n\n* **release:** sign fork bundles with dedicated Ed25519 key and fix swipe width guard ([4dcbca7](https://github.com/siddhuuddin777-dev/morphe-patches/commit/4dcbca734e5dad170d736d9f8be58cc8972d26a9))",
+  "download_url": "https://github.com/siddhuuddin777-dev/morphe-patches/releases/download/v2.9.1/patches-2.9.1.mpp",
   "signature_download_url": "",
-  "version": "2.9.0"
+  "version": "2.9.1",
+  "public_key": "PM86tOSWfj0XPjixIZMAdNuJCeZVs4VlsUrGjTSNOG8="
 }
