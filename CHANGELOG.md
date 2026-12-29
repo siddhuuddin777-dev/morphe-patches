@@ -1,3 +1,9 @@
+## [2.9.1](https://github.com/siddhuuddin777-dev/morphe-patches/compare/v2.9.0...v2.9.1) (2026-12-29)
+
+### 🐛 Bug Fixes
+
+* **release:** sign fork bundles with dedicated Ed25519 key and fix swipe width guard ([4dcbca7](https://github.com/siddhuuddin777-dev/morphe-patches/commit/4dcbca734e5dad170d736d9f8be58cc8972d26a9))
+
 ## [2.9.0](https://github.com/siddhuuddin777-dev/morphe-patches/compare/v2.8.0...v2.9.0) (2026-12-29)
 
 ### ✨ New Features
