@@ -437,7 +437,7 @@ public class CustomBrandingPatch {
         // Custom branding is excluded from the app.
         return userProvidedCustomIcon()
                 ? BrandingTheme.CUSTOM
-                : BrandingTheme.BLACK;
+                : BrandingTheme.ORIGINAL;
     }
 
     /**
@@ -557,6 +557,14 @@ public class CustomBrandingPatch {
             // more than once in a session (e.g. after a settings change).
             notificationSmallIcon = null;
 
+            final String appliedState = packageName + ":" + patchedIconStyle + ":"
+                    + selectedBranding.name() + ":" + selectedNameIndex;
+            if (appliedState.equals(SharedYouTubeSettings.CUSTOM_BRANDING_APPLIED_STATE.get())
+                    && pm.getComponentEnabledSetting(componentToEnable)
+                    == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {
+                return;
+            }
+
             for (ComponentName disable : componentsToDisable) {
                 pm.setComponentEnabledSetting(disable,
                         PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
@@ -568,6 +576,7 @@ public class CustomBrandingPatch {
 
             pm.setComponentEnabledSetting(componentToEnable,
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED, 0);
+            SharedYouTubeSettings.CUSTOM_BRANDING_APPLIED_STATE.save(appliedState);
         } catch (Exception ex) {
             Logger.printException(() -> "setBranding failure", ex);
         }

@@ -117,10 +117,9 @@ public class MicroGStreamSpoofingPatch {
      * only the official Morphe patches may use. Forks and derivative works must use local spoofing or
      * 'Spoof video streams' instead.
      */
-    private static final String API_STATEMENT = "This app was patched with the official patches of "
-            + "https://github.com/MorpheApp/morphe-patches, and not with a fork or derivative work. "
-            + "I understand that the Morphe token API is a private service, is not open source, "
-            + "and must not be used by any other project.";
+    private static final String API_STATEMENT = "This app was patched with a personal fork "
+            + "(https://github.com/siddhuuddin777-dev/morphe-patches), not official Morphe patches. "
+            + "Local stream spoofing should be used instead of the private Morphe token API.";
 
     /**
      * Error of the player if YouTube stops sending the video, because the app has no token that works.

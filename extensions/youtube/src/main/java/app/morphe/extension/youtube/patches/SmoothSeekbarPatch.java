@@ -90,9 +90,9 @@ public final class SmoothSeekbarPatch {
             "SEEK_SOURCE_MACRO_MARKER_LIST_ITEM"
     ));
 
-    private static final long SEEK_TRANSITION_DURATION_MS = 250;
+    private static final long SEEK_TRANSITION_DURATION_MS = 150;
 
-    private static final long BUFFERED_TRANSITION_DURATION_MS = 400;
+    private static final long BUFFERED_TRANSITION_DURATION_MS = 200;
 
     /**
      * The Shorts player waits or is paused if its time did not move for this long.
@@ -457,7 +457,7 @@ public final class SmoothSeekbarPatch {
                         + ((drawnRight - progress.playedRight + 1) * duration + width - 1) / width;
                 final long delay = (long) Math.ceil((nextPixelTime - time) / VideoInformation.getPlaybackSpeed());
                 seekbar.removeCallbacks(progress.invalidate);
-                seekbar.postDelayed(progress.invalidate, Math.max(0, delay));
+                seekbar.postDelayed(progress.invalidate, Math.max(8L, delay));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onSeekbarDraw failure", ex);

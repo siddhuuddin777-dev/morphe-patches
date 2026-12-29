@@ -1061,9 +1061,9 @@ public final class GlassMenusPatch {
                     lastLithoScan = now;
                     lastLithoChanges = lithoChanges;
                     laidOut = false;
+                    removeMenuBackgrounds(anyColor ? view.getRootView() : view);
+                    hideLithoFills();
                 }
-                removeMenuBackgrounds(anyColor ? view.getRootView() : view);
-                if (scanLitho) hideLithoFills();
                 updatePanel();
 
                 // The window blur of One UI keeps blurring the area the blur had when it was first drawn, so a menu
@@ -1188,6 +1188,8 @@ public final class GlassMenusPatch {
             }
         }
 
+        private final List<Drawable> drawableChain = new ArrayList<>(4);
+
         /**
          * Hides a drawable that has the color of the menu with a transparent color filter. The drawable itself is not
          * changed, as the app can draw it again elsewhere, and the filter is removed when the menu is detached.
@@ -1196,12 +1198,12 @@ public final class GlassMenusPatch {
          */
         private boolean hideIfMenuColor(Drawable drawable) {
             // Checked every time: the drawable a wrapper holds can change.
-            List<Drawable> chain = new ArrayList<>();
-            if (!isMenuColor(SolidColors.colorOf(drawable, chain))) return false;
+            drawableChain.clear();
+            if (!isMenuColor(SolidColors.colorOf(drawable, drawableChain))) return false;
 
             // A wrapper may not pass the filter on, so every drawable down to the color gets it.
             boolean hidden = false;
-            for (Drawable link : chain) {
+            for (Drawable link : drawableChain) {
                 hidden |= hide(link);
             }
             if (hidden) drawable.invalidateSelf();
@@ -1286,7 +1288,7 @@ public final class GlassMenusPatch {
      * A translucent tint of the app background with rounded corners and a light rim.
      */
     static final class GlassDrawable extends TranslucentDrawable {
-        private static final float RIM_WIDTH = Dim.dp(1);
+        private static final float RIM_WIDTH = Dim.dp(0.5f);
 
         float radius;
         boolean roundTop = true;
@@ -1307,13 +1309,13 @@ public final class GlassMenusPatch {
 
             final boolean dark = Utils.isDarkModeEnabled();
             final int background = ThemeUtils.getAppBackgroundColor();
-            // A menu is raised above the page, so it is a little lighter than the page, as in the app.
+            // A menu is raised above the page, so it is a little lighter than the page (#141414 on #000000).
             fill.setColor(ColorMix.mix(background, Color.WHITE, dark ? 0.08f : 0.6f));
 
             rim.setStyle(Paint.Style.STROKE);
             rim.setStrokeWidth(RIM_WIDTH);
             rim.setColor(dark ? Color.WHITE : Color.BLACK);
-            rim.setAlpha(dark ? 0x30 : 0x18);
+            rim.setAlpha(dark ? 0x14 : 0x10);
         }
 
         void setOpacityPercent(int percent) {

@@ -28,7 +28,8 @@ private const val EXTENSION_MENUS_CLASS =
 val liquidGlassPatch = patch(
     name = "Liquid glass",
     description = "Adds an option to draw the glass navigation bar, glass miniplayer, glass menus, " +
-        "glass thumbnail badges and the player and miniplayer buttons as liquid glass. Before Android 13 a simpler glass is drawn."
+        "glass thumbnail badges and the player and miniplayer buttons as liquid glass. Before Android 13 a simpler glass is drawn.",
+    default = false
 ) {
     dependsOn(
         sharedExtensionPatch,

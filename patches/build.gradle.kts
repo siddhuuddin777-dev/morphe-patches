@@ -27,12 +27,12 @@ group = "app.morphe"
 patches {
     about {
         // Pull request builds pass -PpatchesName to tell test builds apart from releases.
-        name = providers.gradleProperty("patchesName").getOrElse("Morphe Patches")
-        description = "Patches for Morphe"
-        source = "git@github.com:MorpheApp/morphe-patches.git"
-        author = "MorpheApp"
+        name = providers.gradleProperty("patchesName").getOrElse("Personal YouTube Patches (fork)")
+        description = "Personal fork of Morphe Patches tuned for stock branding, pure AMOLED, and 120Hz responsiveness"
+        source = "https://github.com/siddhuuddin777-dev/morphe-patches"
+        author = "siddhuuddin777-dev (forked from MorpheApp)"
         contact = "na"
-        website = "https://morphe.software"
+        website = "https://github.com/siddhuuddin777-dev/morphe-patches"
         license = "GNU General Public License v3.0, with additional GPL section 7 requirements"
     }
 }

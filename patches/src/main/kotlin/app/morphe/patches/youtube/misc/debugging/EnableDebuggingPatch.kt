@@ -64,5 +64,6 @@ val enableDebuggingPatch = enableDebuggingPatch(
             tag = "app.morphe.extension.youtube.settings.preference.SavedPushNotificationsPreference",
             selectable = true
         )
-    )
+    ),
+    default = false
 )

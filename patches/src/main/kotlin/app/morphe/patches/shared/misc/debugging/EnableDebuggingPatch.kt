@@ -48,10 +48,12 @@ internal fun enableDebuggingPatch(
     hookDoubleFeatureFlag: PatchDefinition.() -> Boolean,
     hookHotFeatureFlags: PatchDefinition.() -> Boolean,
     preferenceScreen: BasePreferenceScreen.Screen,
-    additionalDebugPreferences: List<BasePreference> = emptyList()
+    additionalDebugPreferences: List<BasePreference> = emptyList(),
+    default: Boolean = true
 ) = patch(
     name = "Enable debugging",
     description = "Adds options for debugging and exporting Morphe logs to the clipboard.",
+    default = default
 ) {
 
     block()

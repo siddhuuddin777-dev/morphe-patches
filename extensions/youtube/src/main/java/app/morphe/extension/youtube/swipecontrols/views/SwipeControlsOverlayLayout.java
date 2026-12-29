@@ -384,13 +384,19 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             return paint;
         }
 
+        private int lastTextLength = -1;
+
         void setProgress(int value, int max, String text, boolean isBrightnessMode) {
             progress = value;
             maxProgress = max;
+            final boolean lengthChanged = text.length() != lastTextLength;
+            lastTextLength = text.length();
             displayText = text;
             isBrightness = isBrightnessMode;
             invalidate();
-            requestLayout();
+            if (lengthChanged) {
+                requestLayout();
+            }
         }
 
         void setProgressColor(int color) {

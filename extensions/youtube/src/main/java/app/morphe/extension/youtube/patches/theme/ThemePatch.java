@@ -1008,6 +1008,20 @@ public class ThemePatch extends BaseThemePatch {
      */
     @ColorInt
     public static int getValue(@ColorInt int originalValue) {
+        if (Utils.isDarkModeEnabled()
+                && !ThemeColorPatch.isAppDefaultColor()
+                && ThemeUtils.getThemeDarkColor() == Color.BLACK) {
+            switch (originalValue) {
+                case 0xFF0F0F0F: // Comments chip background (new layout).
+                case 0xFF09090A: // Watch history chip background.
+                    return 0xFF0F0F0F;
+                case 0xFF282828: // Explore drawer background.
+                case 0xFF222225: // Flyout sub-menu background.
+                    return 0xFF141414;
+                case 0xFA212121: // Video chapters list background.
+                    return 0xFA141414;
+            }
+        }
         return processColorValue(originalValue, DARK_VALUES, WHITE_VALUES);
     }
 
