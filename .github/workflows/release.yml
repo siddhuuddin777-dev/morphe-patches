@@ -45,6 +45,7 @@ jobs:
         id: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
           ORG_GRADLE_PROJECT_zopfliIterations: 5
 
       - name: Attest
